@@ -4,27 +4,36 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>제레미</title>
-<meta name="description" content="마케팅과 알고리즘이 이미 아는 나를, 내가 먼저 확인하세요." />
+<meta name="description" content="하루 폰 사용 시간, 1년이면 며칠일까요? 1분 체험으로 확인하고 7일 실험을 무료로 시작하세요." />
 <meta name="theme-color" content="#f2f4f6" />
 <link rel="icon" href="../icon-192.png" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<!-- 랜딩페이지: 파일 하나, 외부 폰트·스크립트 없음, 아무것도 저장하지 않음 -->
-<!-- 신청 링크(구글폼)를 바꿀 때는 아래 https://google.com 두 군데를 바꾸면 됩니다 -->
+<!--
+  제레미 랜딩페이지
+  - 파일 하나, 외부 폰트·스크립트 없음, 아무것도 저장하지 않음 (계산은 모두 이 페이지 안에서)
+  - 사전 신청 링크(구글폼)를 바꿀 때는 https://google.com 을 찾아서 바꾸면 됩니다
+-->
 <style>
+  /* 밝은 페이지(토스 스타일) + 결과 카드만 어둡게 */
   :root {
     --bg: #f2f4f6; --surface: #ffffff; --text: #191f28; --sub: #4e5968; --muted: #8b95a1;
-    --line: #e5e8eb; --blue: #3182f6; --blue-weak: #e8f3ff; --blue-ink: #ffffff; --red: #f04452;
+    --line: #e5e8eb; --fill: #f2f4f6; --blue: #3182f6; --blue-weak: #e8f3ff; --blue-ink: #ffffff;
+    /* 결과 카드 (항상 어두움) */
+    --night: #1b1b22; --night-2: #26262f; --night-ink: #f1f1f5; --night-sub: #9a9aa6;
+    --pop-1: #a78bfa; --pop-2: #60a5fa; --pop-3: #34d399; --pop-4: #fbbf24; --pop-5: #f472b6;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #17171c; --surface: #202027; --text: #ececf1; --sub: #b0b0b8; --muted: #7e7e87;
-      --line: #2c2c35; --blue: #4593fc; --blue-weak: #1b2a40; --blue-ink: #ffffff; --red: #f66570;
+      --line: #2c2c35; --fill: #2c2c35; --blue: #4593fc; --blue-weak: #1b2a40; --blue-ink: #ffffff;
+      --night: #0f0f14; --night-2: #1c1c24;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
     --bg: #17171c; --surface: #202027; --text: #ececf1; --sub: #b0b0b8; --muted: #7e7e87;
-    --line: #2c2c35; --blue: #4593fc; --blue-weak: #1b2a40; --blue-ink: #ffffff; --red: #f66570;
+    --line: #2c2c35; --fill: #2c2c35; --blue: #4593fc; --blue-weak: #1b2a40; --blue-ink: #ffffff;
+    --night: #0f0f14; --night-2: #1c1c24;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -33,9 +42,11 @@
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
     -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; line-height: 1.6; word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
   }
+  button { font: inherit; color: inherit; cursor: pointer; }
   .wrap {
-    max-width: 640px; margin: 0 auto;
+    max-width: 560px; margin: 0 auto;
     padding-left: max(20px, env(safe-area-inset-left, 0px));
     padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
@@ -47,42 +58,94 @@
   .brand { font-weight: 800; font-size: 18px; }
   .nav-cta { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; padding: 8px 0; }
 
-  section { padding-block: 28px; }
-  .eyebrow { font-size: 14px; font-weight: 700; color: var(--blue); margin: 0 0 10px; }
-  h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.3; letter-spacing: -0.03em; margin: 0 0 16px; text-wrap: balance; }
-  h2 { font-size: clamp(22px, 5.4vw, 28px); line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance; }
+  section { padding-block: 24px; }
+  h1 { font-size: clamp(26px, 7vw, 34px); line-height: 1.3; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(22px, 5.4vw, 26px); line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance; }
   p { margin: 0; }
-  .lead { font-size: 18px; color: var(--sub); max-width: 34em; }
+  .lead { font-size: 17px; color: var(--sub); }
   .lead b { color: var(--text); }
+  .caption { font-size: 13px; color: var(--muted); }
 
   .btn {
-    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px;
-    border-radius: 16px; background: var(--blue); color: var(--blue-ink); font-size: 18px; font-weight: 700;
-    text-decoration: none; transition: transform .1s;
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 0 18px;
+    border: 0; border-radius: 16px; background: var(--blue); color: var(--blue-ink); font-size: 18px; font-weight: 700;
+    text-decoration: none; text-align: center; transition: transform .1s;
   }
-  .btn:active { transform: scale(0.98); }
-  .btn:focus-visible, .nav-cta:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-  .hero { padding-top: 36px; }
-  .hero .btn { margin-top: 28px; max-width: 360px; }
+  .btn.secondary { background: var(--blue-weak); color: var(--blue); }
+  .btn:active, .choice:active, .seg button:active { transform: scale(0.98); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
+  /* ── 1분 체험 ───────────────────────── */
+  .quiz { padding-top: 20px; }
+  .quiz-card { background: var(--surface); border-radius: 24px; padding: 22px 20px 20px; display: grid; gap: 18px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+  .quiz-card.done { background: none; padding: 0; }
+  .progress { display: flex; align-items: center; gap: 10px; }
+  .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--blue); border-radius: 99px; transition: width .3s; }
+  .progress .n { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .badge { justify-self: start; display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-weak); border-radius: 8px; padding: 3px 10px; }
+  .q-title { display: grid; gap: 8px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choices.one { grid-template-columns: 1fr; }
+  .choice {
+    min-height: 60px; border: 0; border-radius: 16px; background: var(--fill); font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .1s, background .15s;
+  }
+  .choice:hover { background: var(--blue-weak); color: var(--blue); }
+  .choice.on { background: var(--blue); color: var(--blue-ink); }
+  .hint { font-size: 14px; color: var(--muted); background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+  .hint b { color: var(--sub); }
+  .back { justify-self: start; border: 0; background: none; color: var(--muted); font-size: 15px; padding: 6px 2px; }
+
+  /* 결과 (어두운 카드) */
+  .result { background: var(--night); color: var(--night-ink); border-radius: 24px; padding: 18px; display: grid; gap: 10px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--night-2); border-radius: 12px; padding: 4px; gap: 4px; }
+  .seg button { border: 0; background: none; border-radius: 9px; min-height: 40px; color: var(--night-sub); font-weight: 700; font-size: 15px; }
+  .seg button.on { background: #ffffff; color: #191f28; }
+  .big { background: var(--blue); color: #fff; border-radius: 18px; padding: 18px 20px; display: grid; gap: 2px; }
+  .big .l { font-size: 15px; opacity: .92; }
+  .big .n { font-size: clamp(44px, 13vw, 56px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .big .n small { font-size: 22px; font-weight: 700; margin-left: 4px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: var(--night-2); border-radius: 14px; padding: 12px 14px; }
+  .tile .n { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tile .l { font-size: 13px; color: var(--night-sub); }
+  .label { font-size: 14px; color: var(--night-sub); font-weight: 600; padding: 8px 2px 0; }
+  .eq { background: var(--night-2); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; }
+  .eq .t { font-size: 14px; color: var(--night-sub); }
+  .eq .v { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .eq .v small { font-size: 16px; font-weight: 700; margin-left: 2px; }
+  .eq .basis { font-size: 12px; color: var(--night-sub); opacity: .85; }
+  .eq:nth-of-type(5n+1) .v { color: var(--pop-1); }
+  .eq:nth-of-type(5n+2) .v { color: var(--pop-2); }
+  .eq:nth-of-type(5n+3) .v { color: var(--pop-3); }
+  .eq:nth-of-type(5n+4) .v { color: var(--pop-4); }
+  .eq:nth-of-type(5n+5) .v { color: var(--pop-5); }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 6px; }
+  .result-actions button { min-height: 48px; border: 0; border-radius: 14px; background: var(--night-2); color: var(--night-ink); font-weight: 700; font-size: 15px; }
+  .save-msg { font-size: 13px; color: var(--night-sub); text-align: center; min-height: 1em; }
+  .next { display: grid; gap: 10px; padding-top: 16px; }
+  .next .caption { text-align: center; }
+  .text-link { text-align: center; color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: none; padding: 8px; }
+
+  /* ── 기존 소개 섹션 ──────────────────── */
+  .eyebrow { font-size: 14px; font-weight: 700; color: var(--blue); margin: 0 0 10px; }
+  .intro h2 { margin-bottom: 14px; }
   .card { background: var(--surface); border-radius: 20px; padding: 22px; }
   .stack { display: flex; flex-direction: column; gap: 12px; }
-
   .old { display: grid; gap: 4px; }
   .old .name { font-weight: 700; font-size: 16px; color: var(--sub); }
   .old .pain { font-size: 15px; color: var(--muted); }
-  .tag { justify-self: start; align-self: flex-start; }
-  .old .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
-
+  .tag { display: inline-block; justify-self: start; align-self: flex-start; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+  .old .tag { color: var(--muted); background: var(--bg); margin-bottom: 6px; }
   .ours { background: var(--blue-weak); }
-  .ours .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+  .ours .tag { color: var(--blue); background: var(--surface); }
   .ours ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .ours li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 16px; }
   .ours li::before {
     content: "✓"; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: var(--blue-ink);
     font-size: 12px; font-weight: 800; display: grid; place-items: center; margin-top: 2px;
   }
-
   .flow { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .step { background: var(--surface); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px; }
   .step .when { font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -90,14 +153,11 @@
   .step.after { box-shadow: inset 0 0 0 2px var(--blue); }
   .step.after .when { color: var(--blue); }
   .arrow { text-align: center; color: var(--muted); font-size: 18px; line-height: 1; }
-  .result { margin-top: 22px; font-size: clamp(20px, 5vw, 24px); font-weight: 800; letter-spacing: -0.02em; text-align: center; }
-  .result span { color: var(--blue); }
-
+  .discover { margin-top: 22px; font-size: clamp(20px, 5vw, 24px); font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+  .discover span { color: var(--blue); }
   .apply { text-align: center; }
-  .apply .card { padding: 32px 22px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .apply .card { padding: 32px 22px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .apply .btn { max-width: 360px; }
-  .note { font-size: 13px; color: var(--muted); }
-
   footer { padding-block: 24px calc(env(safe-area-inset-bottom, 0px) + 32px); }
   footer p { font-size: 13px; color: var(--muted); text-align: center; }
 
@@ -105,30 +165,103 @@
     .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; }
     .arrow { align-self: center; transform: rotate(-90deg); }
   }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .choice, .bar i, .seg button { transition: none; }
+  }
 </style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <span class="brand">제레미</span>
-      <a class="nav-cta" href="#apply">사전 신청</a>
+      <a class="nav-cta" href="../">무료로 시작</a>
     </div>
   </header>
 
   <main>
-    <!-- ① 첫 화면: 문제 + 솔루션 한 문장 -->
-    <section class="hero">
+    <!-- ① 1분 체험 (질문 하나씩) -->
+    <section class="quiz" aria-label="1분 체험">
       <div class="wrap">
-        <p class="eyebrow">제레미</p>
-        <h1>나를 숨김없이 확인하세요.<br />그리고 더 나은 미래를 꿈꾸세요.</h1>
-        <p class="lead">마케팅과 알고리즘은 이미 나를 분석하고 있지만, 정작 나는 <b>내가 무엇을 소비하고 어떤 정보에 치우쳐 있는지</b> 모릅니다.</p>
-        <p class="lead" style="margin-top:10px">그 결과 불필요한 소비, 생각의 편향, 사회의 극단화가 이어집니다.</p>
-        <a class="btn" href="https://google.com" target="_blank" rel="noopener noreferrer">사전 신청하기</a>
+        <div class="quiz-card" id="quiz">
+          <!-- 질문 1 -->
+          <div class="q" id="q1">
+            <div class="progress" aria-hidden="true"><div class="bar"><i style="width:50%"></i></div><span class="n">1 / 2</span></div>
+            <div class="q-title" style="margin-top:18px">
+              <span class="badge">1분 체험</span>
+              <h1>하루에 폰을<br />얼마나 쓰세요?</h1>
+            </div>
+            <div class="choices" style="margin-top:18px" role="group" aria-label="하루 사용 시간">
+              <button class="choice" data-hours="2">2시간</button>
+              <button class="choice" data-hours="3">3시간</button>
+              <button class="choice" data-hours="4">4시간</button>
+              <button class="choice" data-hours="5">5시간</button>
+              <button class="choice" data-hours="6">6시간</button>
+              <button class="choice" data-hours="7">7시간 이상</button>
+            </div>
+            <p class="hint" style="margin-top:14px">모르겠다면 <b>설정 › 스크린 타임</b>의 <b>일일 평균</b>을 보세요.</p>
+          </div>
+
+          <!-- 질문 2 -->
+          <div class="q" id="q2" hidden>
+            <div class="progress" aria-hidden="true"><div class="bar"><i style="width:100%"></i></div><span class="n">2 / 2</span></div>
+            <div class="q-title" style="margin-top:18px">
+              <span class="badge">1분 체험</span>
+              <h1>가장 많이 쓰는<br />앱은 뭔가요?</h1>
+            </div>
+            <div class="choices one" style="margin-top:18px" role="group" aria-label="가장 많이 쓰는 앱">
+              <button class="choice" data-app="youtube">유튜브</button>
+              <button class="choice" data-app="instagram">인스타그램</button>
+              <button class="choice" data-app="tiktok">틱톡</button>
+              <button class="choice" data-app="kakao">카카오톡</button>
+              <button class="choice" data-app="etc">기타</button>
+            </div>
+            <button class="back" id="back" style="margin-top:6px">← 이전</button>
+          </div>
+
+          <!-- 결과 -->
+          <div id="resultWrap" hidden>
+            <div class="result" id="result" aria-live="polite">
+              <div class="seg" role="group" aria-label="기간">
+                <button data-years="1" class="on">1년</button>
+                <button data-years="10">10년</button>
+              </div>
+              <div class="big">
+                <span class="l" id="rPeriod">1년 중 폰 안에서</span>
+                <span class="n"><span id="rDays">0</span><small>일</small></span>
+              </div>
+              <div class="pair">
+                <div class="tile"><div class="n" id="rHours">0</div><div class="l">시간</div></div>
+                <div class="tile"><div class="n" id="rMins">0</div><div class="l">분</div></div>
+              </div>
+              <p class="label">폰을 안 했더라면…</p>
+              <div id="rList" style="display:grid;gap:10px"></div>
+              <div class="result-actions">
+                <button id="save">결과 이미지 저장</button>
+                <button id="again">다시 하기</button>
+              </div>
+              <p class="save-msg" id="saveMsg"></p>
+            </div>
+            <div class="next">
+              <a class="btn" href="../">진짜 내 알고리즘이 궁금하다면<br />7일 실험 무료로 시작하기</a>
+              <p class="caption">기록은 내 휴대폰 안에만 저장됩니다. 로그인도 필요 없어요.</p>
+              <a class="text-link" href="https://google.com" target="_blank" rel="noopener noreferrer">사전 신청하기 ›</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ② 지금 쓰는 방법 vs 제레미 -->
+    <!-- ② 제레미 소개: 문제 + 솔루션 (원고 문장) -->
+    <section class="intro">
+      <div class="wrap">
+        <p class="eyebrow">제레미</p>
+        <h2>나를 숨김없이 확인하세요.<br />그리고 더 나은 미래를 꿈꾸세요.</h2>
+        <p class="lead">마케팅과 알고리즘은 이미 나를 분석하고 있지만, 정작 나는 <b>내가 무엇을 소비하고 어떤 정보에 치우쳐 있는지</b> 모릅니다.</p>
+        <p class="lead" style="margin-top:10px">그 결과 불필요한 소비, 생각의 편향, 사회의 극단화가 이어집니다.</p>
+      </div>
+    </section>
+
+    <!-- ③ 지금 쓰는 방법 vs 제레미 -->
     <section>
       <div class="wrap">
         <h2>지금 쓰는 방법과 제레미</h2>
@@ -156,7 +289,7 @@
       </div>
     </section>
 
-    <!-- ③ 이용 전 → 이용 후 -->
+    <!-- ④ 이용 전 → 이용 후 -->
     <section>
       <div class="wrap">
         <h2>이용 전과 이용 후</h2>
@@ -167,17 +300,18 @@
           <div class="arrow" aria-hidden="true">↓</div>
           <div class="step after"><span class="when">이용 후</span><p>그에 따라 대비하고, 미래를 설계할 수 있습니다.</p></div>
         </div>
-        <p class="result"><span>무의식 속의 나 자신</span>을 발견하세요.</p>
+        <p class="discover"><span>무의식 속의 나 자신</span>을 발견하세요.</p>
       </div>
     </section>
 
-    <!-- ④ 사전 신청 -->
+    <!-- ⑤ 시작 + 사전 신청 -->
     <section class="apply" id="apply">
       <div class="wrap">
         <div class="card">
           <h2 style="margin:0">제레미를 써 보고 싶거나<br />먼저 연락받고 싶다면<br />신청해 주세요</h2>
-          <a class="btn" href="https://google.com" target="_blank" rel="noopener noreferrer">사전 신청하기</a>
-          <p class="note">이 페이지는 아무 정보도 저장하지 않습니다.<br />신청 내용은 구글폼에만 남습니다.</p>
+          <a class="btn" href="../">7일 실험 무료로 시작하기</a>
+          <a class="btn secondary" href="https://google.com" target="_blank" rel="noopener noreferrer">사전 신청하기</a>
+          <p class="caption">이 페이지는 아무 정보도 저장하지 않습니다.<br />신청 내용은 구글폼에만 남습니다.</p>
         </div>
       </div>
     </section>
@@ -186,5 +320,150 @@
   <footer>
     <div class="wrap"><p>제레미</p></div>
   </footer>
+
+<script>
+(() => {
+  // ── 환산 기준 (카드 아래에 그대로 표시) ──
+  // 최저임금: 2026년 10,320원, 2027-01-01부터 10,700원 (최저임금위원회 결정)
+  const wage = new Date() >= new Date(2027, 0, 1) ? { year: 2027, won: 10700 } : { year: 2026, won: 10320 };
+  const APP_UNIT = {
+    youtube: { name: '쇼츠', secs: 60, basis: '쇼츠 1개 60초로 가정' },
+    instagram: { name: '릴스', secs: 30, basis: '릴스 1개 30초로 가정' },
+    tiktok: { name: '틱톡 영상', secs: 30, basis: '틱톡 영상 1개 30초로 가정' },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.floor(n).toLocaleString('ko-KR');
+  const state = { hours: null, app: null, years: 1 };
+
+  function show(id) {
+    ['q1', 'q2', 'resultWrap'].forEach((k) => { $(k).hidden = k !== id; });
+    $('quiz').classList.toggle('done', id === 'resultWrap');
+    $('quiz').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function compute() {
+    const total = state.hours * 365 * state.years; // 총 시간
+    const items = [
+      { t: '최저임금으로 벌기', v: fmt(total * wage.won), u: '원', basis: `${wage.year}년 시간당 ${wage.won.toLocaleString('ko-KR')}원` },
+      { t: '책 읽기', v: fmt(total / 6), u: '권', basis: '1권 6시간으로 가정' },
+      { t: '꿀잠 자기', v: fmt(total / 8), u: '일', basis: '하루 8시간' },
+      { t: '서울 ↔ 부산 KTX 왕복', v: fmt(total / (16 / 3)), u: '번', basis: '왕복 5시간 20분으로 가정' },
+      { t: '영화 보기', v: fmt(total / 2), u: '편', basis: '1편 2시간' },
+    ];
+    const unit = APP_UNIT[state.app];
+    if (unit) items.push({ t: `${unit.name} 넘기기`, v: fmt((total * 3600) / unit.secs), u: '개', basis: unit.basis });
+    return { total, items };
+  }
+
+  function render() {
+    const { total, items } = compute();
+    $('rPeriod').textContent = `${state.years}년 중 폰 안에서`;
+    $('rDays').textContent = fmt(total / 24);
+    $('rHours').textContent = fmt(total);
+    $('rMins').textContent = fmt(total * 60);
+    $('rList').innerHTML = items.map((i) =>
+      `<div class="eq"><span class="t">${i.t}</span><span class="v">${i.v}<small>${i.u}</small></span><span class="basis">${i.basis}</span></div>`
+    ).join('');
+    document.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', +b.dataset.years === state.years));
+    $('saveMsg').textContent = '';
+  }
+
+  document.querySelectorAll('[data-hours]').forEach((b) => b.addEventListener('click', () => {
+    state.hours = +b.dataset.hours;
+    document.querySelectorAll('[data-hours]').forEach((x) => x.classList.toggle('on', x === b));
+    show('q2');
+  }));
+  document.querySelectorAll('[data-app]').forEach((b) => b.addEventListener('click', () => {
+    state.app = b.dataset.app;
+    document.querySelectorAll('[data-app]').forEach((x) => x.classList.toggle('on', x === b));
+    state.years = 1;
+    render();
+    show('resultWrap');
+  }));
+  $('back').addEventListener('click', () => show('q1'));
+  $('again').addEventListener('click', () => {
+    state.hours = state.app = null;
+    document.querySelectorAll('.choice').forEach((x) => x.classList.remove('on'));
+    show('q1');
+  });
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    state.years = +b.dataset.years;
+    render();
+  }));
+
+  // ── 결과 이미지 (인스타 스토리 크기 1080×1920) ──
+  function drawImage() {
+    const { total, items } = compute();
+    const W = 1080, H = 1920;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const font = (w, s) => `${w} ${s}px -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+    const round = (x, y, w, h, r, fill) => {
+      g.fillStyle = fill; g.beginPath();
+      if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); // 오래된 iOS 대비
+      g.fill();
+    };
+
+    g.fillStyle = '#1b1b22'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#f1f1f5'; g.font = font(800, 52); g.fillText('제레미', 90, 150);
+    g.fillStyle = '#9a9aa6'; g.font = font(600, 36); g.fillText(`하루 ${state.hours}시간이면`, 90, 230);
+
+    round(90, 280, W - 180, 330, 40, '#3182f6');
+    g.fillStyle = '#ffffff'; g.font = font(600, 40); g.fillText(`${state.years}년 중 폰 안에서`, 140, 360);
+    g.font = font(800, 170); const days = fmt(total / 24); g.fillText(days, 140, 545);
+    const dw = g.measureText(days).width; g.font = font(700, 64); g.fillText('일', 160 + dw, 545);
+
+    const half = (W - 180 - 30) / 2;
+    [[fmt(total), '시간'], [fmt(total * 60), '분']].forEach(([n, l], i) => {
+      const x = 90 + i * (half + 30);
+      round(x, 640, half, 170, 32, '#26262f');
+      g.fillStyle = '#f1f1f5'; g.font = font(800, 64); g.fillText(n, x + 40, 735);
+      g.fillStyle = '#9a9aa6'; g.font = font(600, 32); g.fillText(l, x + 40, 785);
+    });
+
+    g.fillStyle = '#9a9aa6'; g.font = font(600, 36); g.fillText('폰을 안 했더라면…', 90, 890);
+    const colors = ['#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
+    items.slice(0, 6).forEach((it, i) => {
+      const y = 930 + i * 140;
+      round(90, y, W - 180, 120, 28, '#26262f');
+      g.fillStyle = '#c9c9d3'; g.font = font(600, 34); g.fillText(it.t, 130, y + 72);
+      g.fillStyle = colors[i]; g.font = font(800, 52); g.textAlign = 'right';
+      g.fillText(`${it.v}${it.u}`, W - 130, y + 78); g.textAlign = 'left';
+    });
+    g.fillStyle = '#7e7e87'; g.font = font(500, 28);
+    g.fillText('기준은 가정을 포함한 추정치예요.', 90, H - 120);
+    g.fillText('제레미 · 1분 체험', 90, H - 70);
+    return new Promise((res) => c.toBlob(res, 'image/png'));
+  }
+
+  $('save').addEventListener('click', async () => {
+    const msg = $('saveMsg');
+    msg.textContent = '이미지를 만드는 중…';
+    try {
+      const blob = await drawImage();
+      const file = new File([blob], 'jeremy-1min.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: '제레미 1분 체험' });
+          msg.textContent = '';
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') { msg.textContent = ''; return; }
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      msg.textContent = '이미지를 저장했어요.';
+    } catch {
+      msg.textContent = '이미지를 만들지 못했어요. 화면을 캡처해 주세요.';
+    }
+  });
+})();
+</script>
 </body>
 </html>
